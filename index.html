@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Gift for Ma'am - From Kainat</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: radial-gradient(circle, #2e0249, #000000);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            perspective: 1000px;
+        }
+
+        /* Floating Stars Animation */
+        .stars {
+            position: absolute;
+            width: 2px; height: 2px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white;
+            animation: move-stars 10s linear infinite;
+        }
+
+        @keyframes move-stars {
+            from { transform: translateY(0); opacity: 1; }
+            to { transform: translateY(-100vh); opacity: 0; }
+        }
+
+        /* The Card Container */
+        .card-container {
+            width: 320px;
+            height: 480px;
+            cursor: pointer;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .card-container:hover {
+            transform: scale(1.05);
+        }
+
+        .card-container.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            padding: 20px;
+            box-sizing: border-box;
+            border: 3px solid #b388ff;
+            box-shadow: 0 0 30px rgba(179, 136, 255, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Front Face */
+        .front {
+            background: linear-gradient(135deg, #4b0082, #2e0249);
+            color: #f3e5f5;
+        }
+
+        /* Back Face */
+        .back {
+            background: #f3e5f5;
+            color: #2e0249;
+            transform: rotateY(180deg);
+        }
+
+        h1 { font-size: 24px; margin-bottom: 10px; }
+        p { font-size: 14px; line-height: 1.6; }
+        .urdu { font-size: 20px; direction: rtl; margin-top: 10px; }
+
+        .btn-play {
+            position: fixed;
+            bottom: 20px;
+            padding: 10px 20px;
+            background: #b388ff;
+            border: none;
+            border-radius: 20px;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="star-field"></div>
+
+    <div class="card-container" onclick="this.classList.toggle('flipped')">
+        <div class="card-face front">
+            <img src="https://img.icons8.com/color/96/quran.png" alt="Quran">
+            <h1>Honoring My Teacher</h1>
+            <p>A Journey of Sacred Knowledge</p>
+            <p style="color: #b388ff;">Click to Open Magic</p>
+            <div class="urdu">جزاک اللہ خیراً</div>
+        </div>
+
+        <div class="card-face back">
+            <h2 style="margin: 5px;">Deepest Gratitude</h2>
+            <p><strong>Timeline:</strong><br>18 Sep 2023 - 25 Ramzan 2026</p>
+            <div class="urdu">اللہ پاک آپ سے راضی ہوں اور میرا ہر لفظ پڑھنے پر آپ کو بھی پورا پورا ثواب دیا جائے</div>
+            <p>Until we meet again at FJWU...</p>
+            <p><strong>From your student, KAINAT</strong></p>
+        </div>
+    </div>
+
+    <script>
+        // Create random stars
+        const starField = document.getElementById('star-field');
+        for (let i = 0; i < 50; i++) {
+            let star = document.createElement('div');
+            star.className = 'stars';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            starField.appendChild(star);
+        }
+    </script>
+</body>
+</html>
